@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Roblox Gaming Hub</title>
+
+    <style>
+
+        body {
+            background-color: #111827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 35px;
+        }
+
+        h3 {
+            color: #60a5fa;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        ul {
+            display: inline-block;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            margin: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        input {
+            width: 300px;
+            padding: 13px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            margin: 15px;
+        }
+
+        #games {
+            margin-top: 25px;
+        }
+
+        #gameButtons {
+            margin-top: 20px;
+        }
+
+        #gameInfo {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 25px;
+            background-color: #1f2937;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        #gameInfo h3 {
+            text-align: left;
+        }
+
+        .code {
+            background-color: #374151;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 6px;
+            display: inline-block;
+            font-family: monospace;
+        }
+
+        .warning {
+            color: #fbbf24;
+        }
+
+        .no-results {
+            color: #f87171;
+            font-size: 18px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>🎮 Roblox Gaming Hub</h1>
+
+    <p id="message">
+        Game guides, tips, updates, and cool Roblox content!
+    </p>
+
+    <button onclick="showGames()">
+        Explore Games
+    </button>
+
+
+    <h2>🎮 Roblox Guides</h2>
+
+    <p>
+        Learn about your favorite Roblox games!
+    </p>
+
+    <ul>
+        <li>Beginner Guides</li>
+        <li>Tips & Tricks</li>
+        <li>Game Updates</li>
+        <li>Codes</li>
+    </ul>
+
+
+    <div id="games" style="display: none;">
+
+        <h2>🔎 Search Games</h2>
+
+        <input
+            type="text"
+            id="searchBar"
+            placeholder="Type a game name..."
+            onkeyup="searchGames()"
+        >
+
+
+        <div id="gameButtons">
+
+            <button class="gameButton"
+                data-name="mini wars miniwar"
+                onclick="showInfo('miniwars')">
+                ⚔️ Mini Wars
+            </button>
+
+            <button class="gameButton"
+                data-name="rivals"
+                onclick="showInfo('rivals')">
+                🔥 RIVALS
+            </button>
+
+            <button class="gameButton"
+                data-name="escape the keyboard keyboard escape"
+                onclick="showInfo('escape')">
+                ⌨️ Escape the Keyboard
+            </button>
+
+            <button class="gameButton"
+                data-name="pet simulator 99 pet sim 99"
+                onclick="showInfo('pet99')">
+                🐶 Pet Simulator 99
+            </button>
+
+            <button class="gameButton"
+                data-name="blox fruits"
+                onclick="showInfo('bloxfruits')">
+                🍎 Blox Fruits
+            </button>
+
+            <button class="gameButton"
+                data-name="99 nights in the forest"
+                onclick="showInfo('nights99')">
+                🌲 99 Nights in the Forest
+            </button>
+
+            <button class="gameButton"
+                data-name="sell lemons"
+                onclick="showInfo('selllemons')">
+                🍋 Sell Lemons
+            </button>
+
+            <button class="gameButton"
+                data-name="steal a brainrot brainrot"
+                onclick="showInfo('brainrot')">
+                🧠 Steal a Brainrot
+            </button>
+
+            <button class="gameButton"
+                data-name="dead rails"
+                onclick="showInfo('deadrails')">
+                🚂 Dead Rails
+            </button>
+
+            <button class="gameButton"
+                data-name="doors"
+                onclick="showInfo('doors')">
+                🚪 DOORS
+            </button>
+
+        </div>
+
+
+        <p id="noResults" class="no-results" style="display: none;">
+            No game found.
+        </p>
+
+
+        <div id="gameInfo"></div>
+
+    </div>
+
+
+
+<script>
+
+let currentGame = "";
+
+
+/* =========================
+   SHOW GAMES
+========================= */
+
+function showGames() {
+
+    document.getElementById("games").style.display = "block";
+
+    document.getElementById("message").innerHTML =
+        "Choose a game below! 🎮";
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchGames() {
+
+    let search =
+        document.getElementById("searchBar").value.toLowerCase();
+
+    let buttons =
+        document.getElementsByClassName("gameButton");
+
+    let found = false;
+
+    for (let i = 0; i < buttons.length; i++) {
+
+        let name =
+            buttons[i].getAttribute("data-name");
+
+        if (name.includes(search)) {
+
+            buttons[i].style.display = "inline-block";
+
+            found = true;
+
+        } else {
+
+            buttons[i].style.display = "none";
+
+        }
+
+    }
+
+
+    if (found) {
+
+        document.getElementById("noResults").style.display = "none";
+
+    } else {
+
+        document.getElementById("noResults").style.display = "block";
+
+    }
+
+}
+
+
+
+/* =========================
+   GAME INFORMATION
+========================= */
+
+function showInfo(game) {
+
+    const info =
+        document.getElementById("gameInfo");
+
+
+    /* SAME BUTTON CLOSES */
+
+    if (currentGame === game) {
+
+        info.innerHTML = "";
+
+        currentGame = "";
+
+        return;
+
+    }
+
+
+    currentGame = game;
+
+
+
+    /* =========================
+       MINI WARS
+    ========================= */
+
+    if (game === "miniwars") {
+
+        info.innerHTML = `
+
+            <h3>⚔️ Mini Wars</h3>
+
+            <p>
+            <b>Mini Wars</b> is a Roblox strategy and war game
+            where players build their army, collect units,
+            develop their progress, and compete.
+            </p>
+
+            <h3>🪖 What You Do</h3>
+
+            <ul>
+                <li>Build and upgrade your army.</li>
+                <li>Collect different troops and units.</li>
+                <li>Use your units strategically.</li>
+                <li>Earn rewards.</li>
+                <li>Unlock better things.</li>
+                <li>Compete with other players.</li>
+            </ul>
+
+            <h3>📦 Stock</h3>
+
+            <p>
+            Some items or units can have limited stock,
+            so players may watch for them to return.
+            </p>
+
+            <h3>👑 Admin Abuse</h3>
+
+            <p>
+            Special developer or admin events can introduce
+            unusual activities, rewards, or temporary changes.
+            </p>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>Current reported code:</p>
+
+            <div class="code">GENERALS</div>
+
+            <p class="warning">
+            ⚠️ Codes can expire. Check current game announcements.
+            </p>
+
+            <h3>💬 Community</h3>
+
+            <ul>
+                <li>📢 Announcements</li>
+                <li>📦 Stock notifications</li>
+                <li>🎟️ Codes</li>
+                <li>👑 Events</li>
+                <li>🛠️ Updates</li>
+            </ul>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       RIVALS
+    ========================= */
+
+    else if (game === "rivals") {
+
+        info.innerHTML = `
+
+            <h3>🔥 RIVALS</h3>
+
+            <p>
+            <b>RIVALS</b> is a fast-paced Roblox competitive
+            game where players compete in short matches
+            and work on their skills.
+            </p>
+
+            <h3>🎯 What You Do</h3>
+
+            <ul>
+                <li>Compete against other players.</li>
+                <li>Improve your movement and reactions.</li>
+                <li>Play different game modes.</li>
+                <li>Earn rewards and cosmetics.</li>
+                <li>Improve your progression.</li>
+            </ul>
+
+            <h3>🗺️ Maps & Modes</h3>
+
+            <p>
+            RIVALS has different maps and competitive modes
+            focused on quick reactions, movement, teamwork,
+            and strategy.
+            </p>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>
+            I haven't included RIVALS reward codes here because
+            some codes can unlock weapon-related content.
+            </p>
+
+            <h3>💬 Community</h3>
+
+            <ul>
+                <li>📢 Updates</li>
+                <li>🛠️ Patch notes</li>
+                <li>🏆 Events</li>
+                <li>💬 Community discussions</li>
+            </ul>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       ESCAPE THE KEYBOARD
+    ========================= */
+
+    else if (game === "escape") {
+
+        info.innerHTML = `
+
+            <h3>⌨️ Escape the Keyboard</h3>
+
+            <p>
+            <b>Escape the Keyboard</b> is a Roblox game where
+            players explore areas, solve challenges, and try
+            to progress through the game.
+            </p>
+
+            <h3>🎯 What You Do</h3>
+
+            <ul>
+                <li>🏃 Explore the game.</li>
+                <li>🧩 Solve challenges.</li>
+                <li>🚪 Find ways to progress.</li>
+                <li>💰 Collect rewards.</li>
+                <li>🏆 Try to reach the end.</li>
+                <li>👥 Play with friends.</li>
+            </ul>
+
+            <h3>🎁 Items & Rewards</h3>
+
+            <p>
+            Discover items and rewards that can help
+            you progress through challenges.
+            </p>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>
+            Check the game's current announcements for
+            any active codes.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       PET SIMULATOR 99
+    ========================= */
+
+    else if (game === "pet99") {
+
+        info.innerHTML = `
+
+            <h3>🐶 Pet Simulator 99</h3>
+
+            <p>
+            <b>Pet Simulator 99</b> is a Roblox simulator where
+            players collect pets, hatch eggs, unlock areas,
+            earn currencies, and build their collection.
+            </p>
+
+            <h3>🐾 What You Do</h3>
+
+            <ul>
+                <li>🐶 Collect pets.</li>
+                <li>🥚 Hatch eggs.</li>
+                <li>🌎 Unlock areas.</li>
+                <li>💰 Collect currencies.</li>
+                <li>⭐ Upgrade your progress.</li>
+                <li>🏆 Build your collection.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>
+            No confirmed public codes are listed here right now.
+            </p>
+
+            <p class="warning">
+            ⚠️ Check current announcements because codes can change.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       BLOX FRUITS
+    ========================= */
+
+    else if (game === "bloxfruits") {
+
+        info.innerHTML = `
+
+            <h3>🍎 Blox Fruits</h3>
+
+            <p>
+            <b>Blox Fruits</b> is a Roblox adventure game where
+            players explore islands, complete quests, level up,
+            and collect special abilities.
+            </p>
+
+            <h3>🌊 What You Do</h3>
+
+            <ul>
+                <li>🌎 Explore different areas.</li>
+                <li>📈 Level up your character.</li>
+                <li>🍎 Find special fruits.</li>
+                <li>🏆 Complete quests.</li>
+                <li>💰 Earn in-game currency.</li>
+                <li>🤝 Play with other players.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <div class="code">EASTEREXP</div>
+            <div class="code">KITT_RESET</div>
+            <div class="code">SUB2GAMERROBOT_RESET1</div>
+            <div class="code">BIGNEWS</div>
+            <div class="code">BLUXXY</div>
+            <div class="code">JCWK</div>
+            <div class="code">MAGICBUS</div>
+            <div class="code">SUB2NOOBMASTER123</div>
+            <div class="code">SUB2DAIGROCK</div>
+            <div class="code">SUB2CAPTAINMAUI</div>
+            <div class="code">SUB2FER999</div>
+            <div class="code">SUB2OFFICIALNOOBIE</div>
+            <div class="code">TANTAIGAMING</div>
+            <div class="code">THEGREATACE</div>
+
+            <p class="warning">
+            ⚠️ Codes can expire without warning.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       99 NIGHTS
+    ========================= */
+
+    else if (game === "nights99") {
+
+        info.innerHTML = `
+
+            <h3>🌲 99 Nights in the Forest</h3>
+
+            <p>
+            <b>99 Nights in the Forest</b> is a Roblox survival
+            adventure where players explore the forest, survive
+            challenges, and progress through the game.
+            </p>
+
+            <h3>🎯 What You Do</h3>
+
+            <ul>
+                <li>🌲 Explore the forest.</li>
+                <li>🔥 Manage your camp.</li>
+                <li>🧩 Complete challenges.</li>
+                <li>💎 Collect rewards.</li>
+                <li>🏕️ Improve your survival progress.</li>
+                <li>👥 Play with friends.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <div class="code">forestwakesup26</div>
+            <div class="code">afterparty</div>
+
+            <p>
+            Some special codes can work differently from
+            normal lobby codes.
+            </p>
+
+            <p class="warning">
+            ⚠️ Codes can expire.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       SELL LEMONS
+    ========================= */
+
+    else if (game === "selllemons") {
+
+        info.innerHTML = `
+
+            <h3>🍋 Sell Lemons</h3>
+
+            <p>
+            <b>Sell Lemons</b> is a Roblox game focused on
+            growing and selling lemons while building your progress.
+            </p>
+
+            <h3>🍋 What You Do</h3>
+
+            <ul>
+                <li>🍋 Grow lemons.</li>
+                <li>💰 Sell lemons.</li>
+                <li>📈 Improve your progress.</li>
+                <li>🏆 Work toward better rewards.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>
+            No confirmed active codes are listed here.
+            </p>
+
+            <p class="warning">
+            ⚠️ Check the game for future code releases.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       STEAL A BRAINROT
+    ========================= */
+
+    else if (game === "brainrot") {
+
+        info.innerHTML = `
+
+            <h3>🧠 Steal a Brainrot</h3>
+
+            <p>
+            <b>Steal a Brainrot</b> is a Roblox collection game
+            where players collect unusual characters and build
+            up their collection.
+            </p>
+
+            <h3>🧠 What You Do</h3>
+
+            <ul>
+                <li>🧠 Collect brainrots.</li>
+                <li>💰 Build your collection.</li>
+                <li>🏠 Protect your collection.</li>
+                <li>👥 Compete with other players.</li>
+                <li>🎉 Take part in events.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <div class="code">BESTBRAINROTEVER</div>
+
+            <p class="warning">
+            ⚠️ Check current announcements for new codes.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       DEAD RAILS
+    ========================= */
+
+    else if (game === "deadrails") {
+
+        info.innerHTML = `
+
+            <h3>🚂 Dead Rails</h3>
+
+            <p>
+            <b>Dead Rails</b> is a Roblox survival adventure
+            where players travel through a dangerous environment,
+            gather resources, and try to make progress.
+            </p>
+
+            <h3>🎯 What You Do</h3>
+
+            <ul>
+                <li>🚂 Travel through the world.</li>
+                <li>🧰 Collect resources.</li>
+                <li>🏕️ Manage your supplies.</li>
+                <li>🗺️ Explore different locations.</li>
+                <li>🤝 Work with friends.</li>
+                <li>🏆 Try to survive and progress.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>
+            No confirmed active public codes are listed here.
+            </p>
+
+            <p class="warning">
+            ⚠️ Check future updates for new codes.
+            </p>
+
+        `;
+
+    }
+
+
+
+    /* =========================
+       DOORS
+    ========================= */
+
+    else if (game === "doors") {
+
+        info.innerHTML = `
+
+            <h3>🚪 DOORS</h3>
+
+            <p>
+            <b>DOORS</b> is a Roblox adventure and horror game
+            where players explore rooms, solve puzzles, and try
+            to make progress while avoiding dangerous encounters.
+            </p>
+
+            <h3>🎯 What You Do</h3>
+
+            <ul>
+                <li>🚪 Explore rooms.</li>
+                <li>🧩 Solve puzzles.</li>
+                <li>🔎 Look for useful items.</li>
+                <li>🏃 React to different challenges.</li>
+                <li>🏆 Try to reach the end.</li>
+                <li>👥 Play with friends.</li>
+            </ul>
+
+            <h3>🎟️ Codes</h3>
+
+            <p>
+            Check current game announcements for active DOORS codes.
+            </p>
+
+            <p class="warning">
+            ⚠️ Codes can expire or be replaced by new ones.
+            </p>
+
+            <h3>💬 Community</h3>
+
+            <ul>
+                <li>📢 Updates</li>
+                <li>🎉 Events</li>
+                <li>🛠️ News</li>
+                <li>💬 Community discussions</li>
+            </ul>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
